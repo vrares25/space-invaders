@@ -544,11 +544,11 @@ void GameUI::OnGameEvent(GameLogic::EventType event)
 	{
 	case GameLogic::EventType::LEVEL_COMPLETED:
 		m_audio.StopUfoSiren();
-		m_currentScreen = ScreenType::VICTORY;
+		ShowVerdict(ScreenType::VICTORY);
 		break;
 	case GameLogic::EventType::GAME_OVER:
 		m_audio.StopUfoSiren();
-		m_currentScreen = ScreenType::GAME_OVER;
+		ShowVerdict(ScreenType::GAME_OVER);
 		break;
 
 	case GameLogic::EventType::PLAYER_SHOT:				m_audio.Play(SoundCue::PLAYER_SHOT);			break;
