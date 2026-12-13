@@ -84,7 +84,7 @@ protected:
 		GameLogic::EnemyType type = GameLogic::EnemyType::NORMAL, size_t level = 0)
 	{
 		config.levels[level].enemies.push_back(
-			{ GameLogic::Vector2{ x, y }, static_cast<uint16_t>(health), type });
+			{ GameLogic::Vector2{ x, y }, health, type });
 	}
 
 	void AddTargetAndBystander(int16_t targetHealth = 50,
