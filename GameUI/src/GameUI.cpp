@@ -200,7 +200,6 @@ namespace
 	}
 
 	// Gameplay HUD
-	constexpr int kMaxLives = 3;
 	constexpr int kHudTextY = 20;
 	constexpr int kHudMarginX = 30;
 	constexpr int kHudDividerY = 60;
@@ -398,14 +397,14 @@ namespace
 
 		DrawTextCentered(TextFormat("LEVEL %s", levelLabel), kHudTextY, kHintFontSize, kPrimaryGreen);
 
-		constexpr int livesWidth = kMaxLives * kHeartWidth + (kMaxLives - 1) * kHeartGap;
+		constexpr int livesWidth = Constants::MAX_LIVES * kHeartWidth + (Constants::MAX_LIVES - 1) * kHeartGap;
 		const int firstHeartX = screenWidth - kHudMarginX - livesWidth;
 		const int heartY = kHudTextY + (kHintFontSize - kHeartHeight) / 2;
 
 		const int labelWidth = MeasureText("LIVES", kHintFontSize);
 		DrawText("LIVES", firstHeartX - labelWidth - 16, kHudTextY, kHintFontSize, kDimGreen);
 
-		for (int i = 0; i < kMaxLives; ++i)
+		for (int i = 0; i < Constants::MAX_LIVES; ++i)
 		{
 			DrawHeartIcon(firstHeartX + i * (kHeartWidth + kHeartGap), heartY, i < livesLeft ? kPrimaryGreen : kDimGreen);
 		}
@@ -417,7 +416,6 @@ namespace
 	constexpr int kBossBarHeight = 8;
 	constexpr int kBossBarGap = 6;
 	constexpr int kBossBarBorder = 1;
-	constexpr Color kBossBarGreen{ 34, 197, 34, 255 };
 	constexpr Color kBossBarYellow{ 250, 204, 21, 255 };
 	constexpr Color kBossBarRed{ 239, 68, 68, 255 };
 
@@ -435,7 +433,7 @@ namespace
 	Color BossBarColor(float fraction)
 	{
 		return fraction > 0.5f
-			? LerpColor(kBossBarYellow, kBossBarGreen, (fraction - 0.5f) * 2.0f)
+			? LerpColor(kBossBarYellow, kPrimaryGreen, (fraction - 0.5f) * 2.0f)
 			: LerpColor(kBossBarRed, kBossBarYellow, fraction * 2.0f);
 	}
 
