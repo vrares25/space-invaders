@@ -6,6 +6,7 @@
 #include "Structs/Bounds.h"
 
 #include <cstddef>
+#include <span>
 
 namespace GameLogic::Utils
 {
@@ -28,6 +29,23 @@ namespace GameLogic::Utils
 					return true;
 				}
 			}
+		}
+		return false;
+	}
+
+	// Runs cellAction(wall, row, col, cellBounds) on the intact cells of every wall, in order;
+	// stops at the first call that returns true.
+	template <typename CellAction>
+	bool ForEachIntactCellInWalls(std::span<WallState> walls, CellAction&& cellAction)
+	{
+		for (WallState& wall : walls)
+		{
+			const bool stopped = ForEachIntactWallCell(wall, [&](size_t row, size_t col, const Bounds& cellBounds)
+				{
+					return cellAction(wall, row, col, cellBounds);
+				});
+
+			if (stopped) return true;
 		}
 		return false;
 	}

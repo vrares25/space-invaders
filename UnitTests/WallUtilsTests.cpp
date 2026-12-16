@@ -73,3 +73,43 @@ TEST(WallUtilsTests, StopsAtTheFirstCellThatAsksToStop)
 	EXPECT_EQ(stopRow, 0u);
 	EXPECT_EQ(stopCol, 2u);
 }
+
+TEST(WallUtilsTests, VisitsTheIntactCellsOfEveryWall)
+{
+	std::array<GameLogic::WallState, 2> walls{
+		GameLogic::WallState{ GameLogic::Vector2{ 0.0f, 0.0f } },
+		GameLogic::WallState{} };	// second wall fully destroyed
+	walls[0].cells[Utils::GetWallCellIndex(1, 1)] = false;
+
+	size_t visited = 0;
+	const bool stopped = Utils::ForEachIntactCellInWalls(walls,
+		[&](GameLogic::WallState& wall, size_t, size_t, const Bounds&)
+		{
+			EXPECT_EQ(&wall, &walls[0]);
+			++visited;
+			return false;
+		});
+
+	EXPECT_FALSE(stopped);
+	EXPECT_EQ(visited, Constants::WALL_ROWS * Constants::WALL_COLS - 1);
+}
+
+TEST(WallUtilsTests, StopsAcrossWallsAtTheFirstCellThatAsksToStop)
+{
+	std::array<GameLogic::WallState, 2> walls{
+		GameLogic::WallState{},
+		GameLogic::WallState{ GameLogic::Vector2{ 0.0f, 0.0f } } };
+
+	GameLogic::WallState* stoppedIn = nullptr;
+	size_t visited = 0;
+	const bool stopped = Utils::ForEachIntactCellInWalls(walls,
+		[&](GameLogic::WallState& wall, size_t, size_t, const Bounds&)
+		{
+			stoppedIn = &wall;
+			return ++visited == 2;
+		});
+
+	EXPECT_TRUE(stopped);
+	EXPECT_EQ(visited, 2u);
+	EXPECT_EQ(stoppedIn, &walls[1]);
+}
