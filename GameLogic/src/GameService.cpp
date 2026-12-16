@@ -725,19 +725,14 @@ namespace GameLogic
 					return true;
 				}
 
-				for (auto& wall : m_entities.wallsState)
-				{
-					const bool hitWall = Utils::ForEachIntactWallCell(wall, [&](size_t row, size_t col, const Bounds& cellBounds)
-						{
-							if (!cellBounds.Overlaps(projectile.position)) return false;
+				return Utils::ForEachIntactCellInWalls(m_entities.wallsState,
+					[&](WallState& wall, size_t row, size_t col, const Bounds& cellBounds)
+					{
+						if (!cellBounds.Overlaps(projectile.position)) return false;
 
-							DestroyCells(wall, row, col);
-							return true;
-						});
-
-					if (hitWall) return true;
-				}
-				return false;
+						DestroyCells(wall, row, col);
+						return true;
+					});
 			});
 	}
 
@@ -759,17 +754,15 @@ namespace GameLogic
 		for (const auto& enemy : m_entities.enemies)
 		{
 			const Bounds enemyBounds = GetBounds(enemy.position, Constants::SHIP_WIDTH);
-			for (auto& wall : m_entities.wallsState)
-			{
-				Utils::ForEachIntactWallCell(wall, [&](size_t row, size_t col, const Bounds& cellBounds)
+			Utils::ForEachIntactCellInWalls(m_entities.wallsState,
+				[&](WallState& wall, size_t row, size_t col, const Bounds& cellBounds)
+				{
+					if (enemyBounds.Overlaps(cellBounds))
 					{
-						if (enemyBounds.Overlaps(cellBounds))
-						{
-							wall.cells[Utils::GetWallCellIndex(row, col)] = false;
-						}
-						return false;	// keep checking the other cells
-					});
-			}
+						wall.cells[Utils::GetWallCellIndex(row, col)] = false;
+					}
+					return false;	// keep checking the other cells
+				});
 		}
 	}
 

@@ -13,6 +13,9 @@ x86/
 [Dd]ebug/
 [Rr]elease/
 
+# Local planning docs (kept out of the repository)
+docs/
+
 # CMake build trees
 build/
 out/

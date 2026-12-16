@@ -6,8 +6,6 @@
 #include <memory>
 #include <string_view>
 
-using fs = std::filesystem::path;
-
 namespace GameLogic
 {
 	class GameServiceFactory
@@ -15,7 +13,7 @@ namespace GameLogic
 	public:
 		static constexpr std::string_view DEFAULT_LEVELS_DIRECTORY{ "Assets/Levels" };
 
-		[[nodiscard]] static std::unique_ptr<IGameService> CreateGameService(const fs& 
+		[[nodiscard]] static std::unique_ptr<IGameService> CreateGameService(const std::filesystem::path& 
 			levelsDirectory = DEFAULT_LEVELS_DIRECTORY);
 	};
 }
