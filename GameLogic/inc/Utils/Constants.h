@@ -12,7 +12,8 @@ namespace GameLogic::Utils::Constants
 {
 	inline constexpr float INITIAL_ENEMY_DIRECTION{ 1.0f }; // 1: enemies move to right, -1: enemies move to the left
 
-	// Only the enemies of the two bottom rows (6 per row) are allowed to shoot
+	// Only the last 12 remaining enemies in the list can shoot. The level files list enemies
+	// row by row, top to bottom, 10 per row: the bottom row plus the last 2 of the row above.
 	inline constexpr int BOTTOM_ROWS_ENEMY_COUNT{ 12 };
 
 	inline constexpr float WIDTH_OFFSET{ 40.0f };
