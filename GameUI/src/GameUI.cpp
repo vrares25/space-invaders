@@ -388,30 +388,6 @@ namespace
 		}
 	}
 
-	void DrawBoss(GameLogic::Vector2 position)
-	{
-		const Sprite& sprite = g_enemySprites[g_enemySprites.size() - 1];
-		if (sprite.texture.id == 0)
-		{
-			DrawFallbackSquare(position.x, position.y, Constants::BOSS_WIDTH, RED);
-			return;
-		}
-		DrawTextureInBox(sprite.texture, position.x, position.y, sprite.boxSize, false);
-	}
-
-	void DrawEnemyShip(const GameLogic::EnemyState& enemy)
-	{
-		const size_t index = static_cast<size_t>(enemy.type);
-
-		const Sprite& sprite = g_enemySprites[index];
-		if (sprite.texture.id == 0)
-		{
-			DrawFallbackSquare(enemy.position.x, enemy.position.y, sprite.boxSize, sprite.fallbackColor);
-			return;
-		}
-		DrawTextureInBox(sprite.texture, enemy.position.x, enemy.position.y, sprite.boxSize, false);
-	}
-
 	void DrawHUD(uint32_t score, const char* levelLabel, int livesLeft)
 	{
 		const int screenWidth = GetScreenWidth();
