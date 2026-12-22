@@ -76,3 +76,15 @@ TEST_F(GameServicePlayerHitTests, LosingTheLastLifeEndsTheGame)
 
 	EXPECT_EQ(service->GetPlayerState().livesCount, 0u);
 }
+
+TEST_F(GameServiceFixture, TripleVolleyHittingInOneFrameCostsOnlyOneLife)
+{
+	config.enemyShootCooldown = 0.0f;
+	// At x = 479 all three projectiles of the shooter's volley overlap the player
+	AddEnemy(479.0f, 500.0f, 150, GameLogic::EnemyType::SHOOTER);
+	Start();
+
+	ASSERT_TRUE(RunUntil([&] { return service->GetPlayerState().livesCount < config.playerLivesCount; }));
+
+	EXPECT_EQ(service->GetPlayerState().livesCount, 2u);
+}

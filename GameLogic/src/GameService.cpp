@@ -225,6 +225,9 @@ namespace GameLogic
 
 	void GameService::OnPlayerHit()
 	{
+		// Several projectiles can hit in the same frame; only the first one costs a life
+		if (m_progress.isPlayerRespawning) return;
+
 		m_entities.player.livesCount = static_cast<uint8_t>(
 			std::max(0, m_entities.player.livesCount - m_config.enemyProjectileDamage));
 		NotifyObservers(EventType::PLAYER_HIT);
